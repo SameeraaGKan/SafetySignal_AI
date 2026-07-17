@@ -31,15 +31,18 @@ export function RegisterPage() {
     }
   }
 
+  const fieldClass =
+    "rounded-lg border border-slate-200 bg-white/80 px-3.5 py-2.5 text-sm focus:border-brand-baltic focus:outline-none focus:ring-2 focus:ring-brand-baltic/30";
+
   return (
-    <div className="mx-auto max-w-sm px-4 py-16">
+    <div className="mx-auto max-w-sm rounded-3xl border border-white/60 bg-white/60 p-8 shadow-xl backdrop-blur-xl sm:p-10">
       <h1 className="text-2xl font-bold text-slate-900">Create an account</h1>
       <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
         <input
           placeholder="Full name"
           value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })}
-          className="rounded-md border border-slate-300 px-3 py-2 text-sm"
+          className={fieldClass}
           required
         />
         <input
@@ -47,7 +50,7 @@ export function RegisterPage() {
           placeholder="Email"
           value={form.email}
           onChange={(e) => setForm({ ...form, email: e.target.value })}
-          className="rounded-md border border-slate-300 px-3 py-2 text-sm"
+          className={fieldClass}
           required
         />
         <input
@@ -55,15 +58,11 @@ export function RegisterPage() {
           placeholder="Password (min 8 characters)"
           value={form.password}
           onChange={(e) => setForm({ ...form, password: e.target.value })}
-          className="rounded-md border border-slate-300 px-3 py-2 text-sm"
+          className={fieldClass}
           minLength={8}
           required
         />
-        <select
-          value={form.role}
-          onChange={(e) => setForm({ ...form, role: e.target.value })}
-          className="rounded-md border border-slate-300 px-3 py-2 text-sm"
-        >
+        <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} className={fieldClass}>
           <option value="patient">Patient</option>
           <option value="caregiver">Caregiver</option>
           <option value="healthcare_professional">Healthcare professional</option>
@@ -72,7 +71,7 @@ export function RegisterPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+          className="rounded-lg bg-brand-baltic px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-baltic/20 transition hover:-translate-y-0.5 hover:bg-brand-baltic-dark disabled:pointer-events-none disabled:opacity-50"
         >
           {submitting ? "Creating account..." : "Create account"}
         </button>

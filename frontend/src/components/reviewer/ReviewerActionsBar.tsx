@@ -71,7 +71,7 @@ export function ReviewerActionsBar({ onApprove, onRequestFollowup, onMarkDuplica
               }
             }}
             disabled={isBusy}
-            className="self-start rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+            className="self-start rounded-md bg-brand-baltic px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-baltic-dark disabled:opacity-50"
           >
             Send follow-up request
           </button>
@@ -95,7 +95,7 @@ export function ReviewerActionsBar({ onApprove, onRequestFollowup, onMarkDuplica
               }
             }}
             disabled={isBusy}
-            className="self-start rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+            className="self-start rounded-md bg-brand-baltic px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-baltic-dark disabled:opacity-50"
           >
             Confirm duplicate
           </button>

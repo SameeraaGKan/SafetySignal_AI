@@ -4,7 +4,7 @@ export function SubmittedConfirmationPage() {
   const { reportId } = useParams<{ reportId: string }>();
 
   return (
-    <div className="mx-auto max-w-lg px-4 py-16 text-center">
+    <div className="mx-auto max-w-lg rounded-3xl border border-white/60 bg-white/60 p-10 text-center shadow-xl backdrop-blur-xl sm:p-14">
       <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-2xl text-green-700">
         ✓
       </div>
@@ -14,7 +14,7 @@ export function SubmittedConfirmationPage() {
         triage agents shortly.
       </p>
       {reportId && <p className="mt-2 text-xs text-slate-400">Report ID: {reportId}</p>}
-      <Link to="/" className="mt-8 inline-block text-sm text-blue-700 underline">
+      <Link to="/" className="mt-8 inline-block text-sm text-brand-baltic underline">
         Return to homepage
       </Link>
     </div>

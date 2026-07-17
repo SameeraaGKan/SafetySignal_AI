@@ -9,6 +9,6 @@ def run(missing_fields: list[str]) -> dict:
         system_prompt=FOLLOWUP_QUESTION_SYSTEM_PROMPT,
         user_content=user_content,
         tool=GENERATE_FOLLOWUP_QUESTIONS_TOOL,
-        effort="medium",
+        temperature=0.3,
         max_tokens=1024,
     )

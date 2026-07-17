@@ -5,6 +5,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import * as intakeApi from "../../api/intake";
 import { ChatWindow } from "../../components/chat/ChatWindow";
 import { NonDiagnosticDisclaimer } from "../../components/chat/NonDiagnosticDisclaimer";
+import { BackButton } from "../../components/shared/BackButton";
 import type { ChatMessage } from "../../lib/types";
 
 export function IntakeChatPage() {
@@ -44,7 +45,8 @@ export function IntakeChatPage() {
   const isComplete = sessionQuery.data.status === "completed" || !!sendMutation.data?.is_complete;
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-8">
+    <div className="mx-auto max-w-2xl rounded-3xl border border-white/60 bg-white/60 p-6 shadow-xl backdrop-blur-xl sm:p-8">
+      {!isComplete && <BackButton fallbackTo={`/intake/${sessionId}/consent`} className="mb-4" />}
       <h1 className="text-xl font-bold text-slate-900">Tell us what happened</h1>
       <p className="mt-1 text-sm text-slate-500">Answer at your own pace — one question at a time.</p>
       <div className="mt-4">

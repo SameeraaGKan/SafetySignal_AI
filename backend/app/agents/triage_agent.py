@@ -12,6 +12,6 @@ def run(narrative_text: str, extracted_fields: dict) -> dict:
         system_prompt=SERIOUSNESS_TRIAGE_SYSTEM_PROMPT,
         user_content=user_content,
         tool=TRIAGE_REPORT_TOOL,
-        effort="high",
+        temperature=0.1,
         max_tokens=1536,
     )

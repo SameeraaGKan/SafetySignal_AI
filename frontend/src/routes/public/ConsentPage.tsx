@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 
 import * as intakeApi from "../../api/intake";
 import { NonDiagnosticDisclaimer } from "../../components/chat/NonDiagnosticDisclaimer";
+import { BackButton } from "../../components/shared/BackButton";
 
 export function ConsentPage() {
   const { sessionId } = useParams<{ sessionId: string }>();
@@ -26,7 +27,8 @@ export function ConsentPage() {
   }
 
   return (
-    <div className="mx-auto max-w-lg px-4 py-12">
+    <div className="mx-auto max-w-lg rounded-3xl border border-white/60 bg-white/60 p-8 shadow-xl backdrop-blur-xl sm:p-10">
+      <BackButton fallbackTo="/intake" className="mb-5" />
       <h1 className="text-2xl font-bold text-slate-900">Before we start</h1>
       <p className="mt-3 text-slate-600">
         The information you share will be used to create a safety report reviewed by a trained
@@ -50,7 +52,7 @@ export function ConsentPage() {
       <button
         onClick={handleContinue}
         disabled={!checked || submitting}
-        className="mt-6 w-full rounded-md bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+        className="mt-6 w-full rounded-lg bg-brand-baltic px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-baltic/20 transition hover:-translate-y-0.5 hover:bg-brand-baltic-dark disabled:pointer-events-none disabled:opacity-50"
       >
         {submitting ? "Starting..." : "Continue"}
       </button>

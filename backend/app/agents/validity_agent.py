@@ -12,6 +12,6 @@ def run(narrative_text: str, extracted_fields: dict) -> dict:
         system_prompt=CASE_VALIDITY_SYSTEM_PROMPT,
         user_content=user_content,
         tool=CHECK_CASE_VALIDITY_TOOL,
-        effort="medium",
+        temperature=0.1,
         max_tokens=1024,
     )

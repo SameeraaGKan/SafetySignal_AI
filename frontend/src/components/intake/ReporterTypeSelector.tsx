@@ -13,7 +13,7 @@ export function ReporterTypeSelector({ onSelect }: { onSelect: (value: string) =
           <button
             key={opt.value}
             onClick={() => onSelect(opt.value)}
-            className="rounded-md border border-slate-300 bg-white px-4 py-3 text-left text-sm font-medium hover:border-blue-500 hover:bg-blue-50"
+            className="rounded-xl border border-slate-200 bg-white/70 px-4 py-3 text-left text-sm font-medium text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-baltic hover:bg-brand-icy/25 hover:shadow-md"
           >
             {opt.label}
           </button>

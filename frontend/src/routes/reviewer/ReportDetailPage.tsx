@@ -1,9 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 import * as reportsApi from "../../api/reports";
 import * as reviewerApi from "../../api/reviewer";
 import { EmergencyWarningBanner } from "../../components/chat/EmergencyWarningBanner";
+import { BackButton } from "../../components/shared/BackButton";
 import { CompletenessScoreBadge } from "../../components/reviewer/CompletenessScoreBadge";
 import { ExportMenu } from "../../components/reviewer/ExportMenu";
 import { MissingInfoPanel } from "../../components/reviewer/MissingInfoPanel";
@@ -48,9 +49,7 @@ export function ReportDetailPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Link to="/reviewer" className="text-sm text-blue-700 underline">
-        ← Back to queue
-      </Link>
+      <BackButton fallbackTo="/reviewer" label="Back" />
 
       {report.show_emergency_warning && <EmergencyWarningBanner />}
 

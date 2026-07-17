@@ -1,4 +1,4 @@
-from app.agents.client import MODEL, cached_system, client
+from app.agents.client import MODEL, get_client
 from app.agents.prompts.empathy_intake import EMPATHY_INTAKE_SYSTEM_PROMPT
 
 EMERGENCY_KEYWORDS = [
@@ -38,13 +38,15 @@ def generate_next_message(
         f"The next piece of information you need is: {next_slot_name} — {next_slot_description}.\n"
         "Write only your next message to the reporter, following the system rules."
     )
-    messages = [*transcript, {"role": "user", "content": instruction}]
-    response = client.messages.create(
+    messages = [
+        {"role": "system", "content": EMPATHY_INTAKE_SYSTEM_PROMPT},
+        *transcript,
+        {"role": "user", "content": instruction},
+    ]
+    response = get_client().chat.completions.create(
         model=MODEL,
         max_tokens=512,
-        system=cached_system(EMPATHY_INTAKE_SYSTEM_PROMPT),
-        output_config={"effort": "medium"},
+        temperature=0.6,
         messages=messages,
     )
-    text_parts = [block.text for block in response.content if block.type == "text"]
-    return "".join(text_parts).strip()
+    return (response.choices[0].message.content or "").strip()

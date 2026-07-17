@@ -24,7 +24,7 @@ export function QueueTable({ reports }: { reports: ReportListItem[] }) {
         {reports.map((r) => (
           <tr key={r.report_id} className="border-b border-slate-100 hover:bg-slate-50">
             <td className="py-3 pr-4">
-              <Link to={`/reviewer/reports/${r.report_id}`} className="font-medium text-blue-700 hover:underline">
+              <Link to={`/reviewer/reports/${r.report_id}`} className="font-medium text-brand-baltic hover:underline">
                 {r.reporter_type.replace("_", " ")}
               </Link>
             </td>

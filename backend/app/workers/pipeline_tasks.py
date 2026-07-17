@@ -1,6 +1,6 @@
 from datetime import date
 
-import anthropic
+import openai
 
 from app.agents import extraction_agent, followup_agent, narrative_agent, triage_agent, validity_agent
 from app.db.base import SessionLocal
@@ -21,10 +21,10 @@ from app.db.models.report import Report
 from app.services import completeness_service, duplicate_service
 from app.workers.celery_app import celery_app
 
-RETRYABLE_ANTHROPIC_ERRORS = (
-    anthropic.RateLimitError,
-    anthropic.APIConnectionError,
-    anthropic.InternalServerError,
+RETRYABLE_LLM_ERRORS = (
+    openai.RateLimitError,
+    openai.APIConnectionError,
+    openai.InternalServerError,
 )
 
 
@@ -37,7 +37,7 @@ def _parse_date(value: str | None) -> date | None:
         return None
 
 
-@celery_app.task(bind=True, autoretry_for=RETRYABLE_ANTHROPIC_ERRORS, retry_backoff=True, max_retries=3)
+@celery_app.task(bind=True, autoretry_for=RETRYABLE_LLM_ERRORS, retry_backoff=True, max_retries=3)
 def extract_task(self, report_id: str) -> str:
     db = SessionLocal()
     try:
@@ -104,7 +104,7 @@ def extract_task(self, report_id: str) -> str:
         db.close()
 
 
-@celery_app.task(bind=True, autoretry_for=RETRYABLE_ANTHROPIC_ERRORS, retry_backoff=True, max_retries=3)
+@celery_app.task(bind=True, autoretry_for=RETRYABLE_LLM_ERRORS, retry_backoff=True, max_retries=3)
 def validate_task(self, report_id: str) -> str:
     db = SessionLocal()
     try:
@@ -169,7 +169,7 @@ def score_completeness_task(report_id: str) -> str:
         db.close()
 
 
-@celery_app.task(bind=True, autoretry_for=RETRYABLE_ANTHROPIC_ERRORS, retry_backoff=True, max_retries=3)
+@celery_app.task(bind=True, autoretry_for=RETRYABLE_LLM_ERRORS, retry_backoff=True, max_retries=3)
 def triage_task(self, report_id: str) -> str:
     db = SessionLocal()
     try:
@@ -200,7 +200,7 @@ def triage_task(self, report_id: str) -> str:
         db.close()
 
 
-@celery_app.task(bind=True, autoretry_for=RETRYABLE_ANTHROPIC_ERRORS, retry_backoff=True, max_retries=3)
+@celery_app.task(bind=True, autoretry_for=RETRYABLE_LLM_ERRORS, retry_backoff=True, max_retries=3)
 def generate_narrative_task(self, report_id: str) -> str:
     db = SessionLocal()
     try:

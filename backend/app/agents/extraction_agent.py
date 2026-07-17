@@ -8,6 +8,6 @@ def run(narrative_text: str) -> dict:
         system_prompt=ENTITY_EXTRACTION_SYSTEM_PROMPT,
         user_content=narrative_text,
         tool=EXTRACT_PV_FIELDS_TOOL,
-        effort="medium",
+        temperature=0.1,
         max_tokens=4096,
     )

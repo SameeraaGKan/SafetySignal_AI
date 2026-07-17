@@ -11,6 +11,6 @@ def run(narrative_text: str, extracted_fields: dict) -> str:
     return call_text(
         system_prompt=NARRATIVE_GENERATION_SYSTEM_PROMPT,
         user_content=user_content,
-        effort="medium",
+        temperature=0.4,
         max_tokens=1024,
     )

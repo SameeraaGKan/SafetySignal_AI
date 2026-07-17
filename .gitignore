@@ -9,3 +9,6 @@ build/
 .DS_Store
 *.egg-info/
 .pytest_cache/
+
+# local docs
+docs/*
